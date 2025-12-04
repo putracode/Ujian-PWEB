@@ -1,4 +1,4 @@
-@extends('layout.black')
+@extends('layout.back')
 
 @section('content')
     <div class="row">

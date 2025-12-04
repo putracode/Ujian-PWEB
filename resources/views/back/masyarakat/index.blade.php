@@ -23,17 +23,21 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
+                                    <th>NIK</th>
                                     <th>Nama Lengkap</th>
                                     <th>Telp</th>
                                     <th>Alamat</th>
+                                    <th>Tgl Daftar</th>
                                 </tr>
                             </thead>
                             <tfoot>
                                 <tr>
                                     <th>ID</th>
+                                    <th>NIK</th>
                                     <th>Nama Lengkap</th>
                                     <th>Telp</th>
                                     <th>Alamat</th>
+                                    <th>Tgl Daftar</th>
                                 </tr>
                             </tfoot>
                             <tbody>
@@ -61,8 +65,14 @@
             responsive: true,
             ajax: "{{ route('masyarakat.index') }}",
             columns: [{
-                    data: 'id',
-                    name: 'id'
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: 'nik',
+                    name: 'nik'
                 },
                 {
                     data: 'nama',
@@ -75,6 +85,10 @@
                 {
                     data: 'alamat',
                     name: 'alamat'
+                },
+                {
+                    data: 'created_at',
+                    name: 'created_at'
                 },
             ]
         });

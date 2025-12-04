@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Masyarakat;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Yajra\DataTables\Facades\DataTables;
 
 class MasyarakatController extends Controller
@@ -17,6 +18,9 @@ class MasyarakatController extends Controller
             $data = Masyarakat::select('*');
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->editColumn('created_at', function ($row) {
+                    return Carbon::parse($row->created_at)->locale('id')->isoFormat('D MMMM Y');
+                })
                 ->make(true);
         }
 

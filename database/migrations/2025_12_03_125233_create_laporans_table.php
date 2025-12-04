@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('laporans', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('masyarakat_id');
-            $table->foreignId('petugas_id');
-            $table->foreignId('kategori_id');
+            $table->foreignId('masyarakat_id')->constrained('masyarakats')->onDelete('cascade');
+            $table->foreignId('petugas_id')->nullable()->constrained('petugas');
+            $table->foreignId('kategori_id')->constrained('kategoris');
             $table->string('judul');
             $table->longText('isi_laporan');
             $table->longText('lokasi');
             $table->string('foto')->nullable();
-            $table->enum('status', ['Proses', 'Selesai']);
+            $table->enum('status', ['Pending', 'Proses', 'Selesai'])->default('Pending');
 
             $table->timestamps();
         });

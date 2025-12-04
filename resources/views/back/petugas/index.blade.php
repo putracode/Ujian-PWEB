@@ -22,16 +22,20 @@
                         <table id="table" class="display table table-striped table-hover nowrap">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Nama Lengkap</th>
+                                    <th style="width: 5%">No</th>
+                                    <th>Nama Petugas</th>
+                                    <th>Email</th>
                                     <th>Telp</th>
+                                    <th style="width: 15%">Aksi</th>
                                 </tr>
                             </thead>
                             <tfoot>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Nama Lengkap</th>
+                                    <th style="width: 5%">No</th>
+                                    <th>Nama Petugas</th>
+                                    <th>Email</th>
                                     <th>Telp</th>
+                                    <th style="width: 15%">Aksi</th>
                                 </tr>
                             </tfoot>
                             <tbody>
@@ -59,16 +63,28 @@
             responsive: true,
             ajax: "{{ route('petugas.index') }}",
             columns: [{
-                    data: 'id',
-                    name: 'id'
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
                 },
                 {
                     data: 'nama',
                     name: 'nama'
                 },
                 {
+                    data: 'email',
+                    name: 'user.email'
+                },
+                {
                     data: 'telp',
                     name: 'telp'
+                },
+                {
+                    data: 'action',
+                    name: 'action',
+                    orderable: false,
+                    searchable: false
                 },
             ]
         });

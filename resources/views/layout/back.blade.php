@@ -44,8 +44,7 @@
                 <!-- Logo Header -->
                 <div class="logo-header" data-background-color="dark">
                     <a href="index.html" class="logo">
-                        <img src="/img/logo-putih.png" alt="navbar brand" class="navbar-brand"
-                            height="90" />
+                        <img src="/img/logo-putih.png" alt="navbar brand" class="navbar-brand" height="90" />
                     </a>
                     <div class="nav-toggle">
                         <button class="btn btn-toggle toggle-sidebar">
@@ -90,6 +89,18 @@
                                 <p>Petugas</p>
                             </a>
                         </li>
+                        <li class="nav-item {{ Request::is('back/laporan') ? 'active' : '' }}">
+                            <a href="/back/laporan">
+                                <i class="fas fa-comments"></i>
+                                <p>Laporan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item {{ Request::is('back/kategori') ? 'active' : '' }}">
+                            <a href="/back/kategori">
+                                <i class="fas fa-industry"></i>
+                                <p>Kategori</p>
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -102,8 +113,7 @@
                     <!-- Logo Header -->
                     <div class="logo-header" data-background-color="dark">
                         <a href="index.html" class="logo">
-                            <img src="/img/logo-putih.png" alt="navbar brand"
-                                class="navbar-brand" height="90" />
+                            <img src="/img/logo-putih.png" alt="navbar brand" class="navbar-brand" height="90" />
                         </a>
                         <div class="nav-toggle">
                             <button class="btn btn-toggle toggle-sidebar">
@@ -127,12 +137,11 @@
                                 <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#"
                                     aria-expanded="false">
                                     <div class="avatar-sm">
-                                        <img src="/img/avatar.jpeg" alt="..."
-                                            class="avatar-img rounded-circle" />
+                                        <img src="/img/avatar.jpeg" alt="..." class="avatar-img rounded-circle" />
                                     </div>
                                     <span class="profile-username">
                                         <span class="op-7">Hi,</span>
-                                        <span class="fw-bold">{{ Auth::user()->name ?? 'Sayang' }}</span>
+                                        <span class="fw-bold">{{ Auth::user()->petugas->nama ?? 'Sayang' }}</span>
                                     </span>
                                 </a>
                                 <ul class="dropdown-menu dropdown-user animated fadeIn">
@@ -144,8 +153,8 @@
                                                         class="avatar-img rounded" />
                                                 </div>
                                                 <div class="u-text">
-                                                    <h4>Hizrian</h4>
-                                                    <p class="text-muted">hello@example.com</p>
+                                                    <h4>{{ Auth::user()->petugas->nama ?? 'Sayang' }}</h4>
+                                                    <p class="text-muted">{{ Auth::user()->email ?? 'Guest' }}</p>
 
                                                 </div>
                                             </div>
@@ -153,7 +162,13 @@
                                         <li>
                                             <div class="dropdown-divider"></div>
 
-                                            <a class="dropdown-item" href="#">Logout</a>
+                                            <form action="/logout" method="POST">
+                                                @csrf
+                                                <button type="submit" class="dropdown-item"
+                                                    style="cursor: pointer;">
+                                                    Logout
+                                                </button>
+                                            </form>
                                         </li>
                                     </div>
                                 </ul>

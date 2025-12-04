@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('tanggapans', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('laporan_id');
-            $table->string('tanggapan');
-            $table->foreignId('petugas_id');
-            $table->foreignId('masyarakat_id');
+            $table->foreignId('laporan_id')->constrained('laporans')->onDelete('cascade');
+            $table->foreignId('petugas_id')->nullable()->constrained('petugas');
+            $table->foreignId('masyarakat_id')->nullable()->constrained('masyarakats');
+            $table->longText('tanggapan');
             $table->timestamps();
         });
     }
