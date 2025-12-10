@@ -9,6 +9,7 @@
 
     <!-- Fonts and icons -->
     <script src="/kaiadmin/assets/js/plugin/webfont/webfont.min.js"></script>
+    
     <script>
         WebFont.load({
             google: {
@@ -29,6 +30,7 @@
         });
     </script>
 
+    @livewireStyles
     <!-- CSS Files -->
     <link rel="stylesheet" href="/kaiadmin/assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/kaiadmin/assets/css/plugins.min.css" />
@@ -83,24 +85,28 @@
                                 <p>Masyarakat</p>
                             </a>
                         </li>
-                        <li class="nav-item {{ Request::is('back/petugas') ? 'active' : '' }}">
-                            <a href="/back/petugas">
-                                <i class="fas fa-user"></i>
-                                <p>Petugas</p>
-                            </a>
-                        </li>
+                        @can('isAdmin')
+                            <li class="nav-item {{ Request::is('back/petugas') ? 'active' : '' }}">
+                                <a href="/back/petugas">
+                                    <i class="fas fa-user"></i>
+                                    <p>Petugas</p>
+                                </a>
+                            </li>
+                        @endcan
                         <li class="nav-item {{ Request::is('back/laporan') ? 'active' : '' }}">
                             <a href="/back/laporan">
                                 <i class="fas fa-comments"></i>
                                 <p>Laporan</p>
                             </a>
                         </li>
-                        <li class="nav-item {{ Request::is('back/kategori') ? 'active' : '' }}">
-                            <a href="/back/kategori">
-                                <i class="fas fa-industry"></i>
-                                <p>Kategori</p>
-                            </a>
-                        </li>
+                        @can('isAdmin')
+                            <li class="nav-item {{ Request::is('back/kategori') ? 'active' : '' }}">
+                                <a href="/back/kategori">
+                                    <i class="fas fa-industry"></i>
+                                    <p>Kategori</p>
+                                </a>
+                            </li>
+                        @endcan
                     </ul>
                 </div>
             </div>
@@ -217,7 +223,7 @@
     <!-- Kaiadmin DEMO methods, don't include it in your project! -->
     <script src="/kaiadmin/assets/js/setting-demo.js"></script>
     <script src="/kaiadmin/assets/js/demo.js"></script>
-
+    @livewireScripts
     @yield('script')
 </body>
 

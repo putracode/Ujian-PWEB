@@ -13,25 +13,28 @@ class LaporanController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            // Load relasi masyarakat dan kategori untuk ditampilkan di tabel
-            $data = Laporan::with(['masyarakat', 'kategori'])->latest();
+            $data = Laporan::select([
+                'laporans.*',
+                'masyarakats.nama as nama_pelapor',
+                'kategoris.nama_kategori as nama_kategori_laporan'
+            ])
+                ->join('masyarakats', 'laporans.masyarakat_id', '=', 'masyarakats.id')
+                ->join('kategoris', 'laporans.kategori_id', '=', 'kategoris.id');
 
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('pelapor', function ($row) {
-                    return $row->masyarakat->nama ?? '-';
+                    return $row->nama_pelapor;
                 })
                 ->addColumn('kategori', function ($row) {
-                    return $row->kategori->nama_kategori ?? '-';
+                    return $row->nama_kategori_laporan;
                 })
                 ->editColumn('status', function ($row) {
-                    // Custom Badge Status
                     if ($row->status == 'Pending') return '<span class="badge bg-warning">Pending</span>';
                     if ($row->status == 'Proses') return '<span class="badge bg-info">Proses</span>';
                     return '<span class="badge bg-success">Selesai</span>';
                 })
                 ->addColumn('action', function ($row) {
-                    // Tombol Detail
                     return '<a href="' . route('laporan.show', $row->id) . '" class="btn btn-primary btn-sm btn-round">
                                 <i class="fas fa-eye"></i> Detail & Tanggapi
                             </a>';

@@ -57,6 +57,7 @@
         $('#table').DataTable({
             processing: true,
             serverSide: true,
+            responsive: true,
             ajax: "{{ route('kategori.index') }}",
             columns: [{
                     data: 'DT_RowIndex',
